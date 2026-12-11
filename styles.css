@@ -319,9 +319,27 @@ html[data-layout="touch"] .key-hint {
 
 html[data-layout="touch"] .landing-foot {
   flex-direction: row;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 16px;
+  gap: 0 16px;
   font-size: 12px;
+}
+
+html[data-layout="touch"] .landing-foot > * {
+  white-space: nowrap;
+}
+
+/* Short phones (iPhone SE on its side): the footer can take two lines, so the
+   cards give up a little padding to keep Rugby (1P)'s description inside. */
+@media (max-height: 340px) {
+  html[data-layout="touch"] .mode {
+    padding: 6px 12px;
+    gap: 2px;
+  }
+
+  html[data-layout="touch"] .mode-desc {
+    font-size: 12px;
+  }
 }
 
 html[data-layout="touch"] .credit-link {
@@ -397,6 +415,13 @@ html[data-layout="touch"] .credit-link {
   transform: scale(0.98);
 }
 
+.new-high-score {
+  margin: 0;
+  font-size: calc(18 * var(--u));
+  font-weight: 700;
+  color: var(--rugby);
+}
+
 .overlay .key-hint {
   margin: 0;
   font-size: calc(13 * var(--u));
@@ -449,6 +474,10 @@ html[data-layout="touch"] .overlay-button {
 html[data-layout="touch"] .overlay-button:active {
   border-color: var(--ink);
   background: var(--panel-hi);
+}
+
+html[data-layout="touch"] .new-high-score {
+  font-size: 16px;
 }
 
 html[data-layout="touch"] .overlay .key-hint {

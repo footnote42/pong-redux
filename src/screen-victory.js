@@ -23,6 +23,7 @@ export function victoryName(state) {
  */
 export function mountVictory(el, state) {
   const title = el.querySelector('.overlay-title');
+  const newBest = el.querySelector('.new-high-score');
 
   function onClick(e) {
     const button = e.target.closest('button[data-action]');
@@ -38,6 +39,8 @@ export function mountVictory(el, state) {
       const color = left ? state.settings.leftPaddleColor : state.settings.rightPaddleColor;
       title.textContent = `${victoryName(state)} Wins!`;
       title.style.color = color || '';
+      newBest.hidden = !state.newHighScore;
+      if (state.newHighScore) newBest.textContent = `New Rugby high score: ${state.highScore.score} (${state.highScore.holder})`;
       // Keyboard focus starts on Play Again
       el.querySelector('[data-action="again"]')?.focus({ preventScroll: true });
     },

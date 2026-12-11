@@ -61,7 +61,7 @@ export function mountLanding(el, state) {
     show() {
       const best = state.highScore;
       highScore.hidden = !(best && best.score > 0);
-      if (!highScore.hidden) highScore.textContent = `High score: ${best.score} (${best.holder || '---'})`;
+      if (!highScore.hidden) highScore.textContent = `Rugby high score: ${best.score} (${best.holder || '---'})`;
     },
     unmount() {
       el.removeEventListener('click', onClick);

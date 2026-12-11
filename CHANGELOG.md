@@ -5,6 +5,20 @@ All notable changes to the Pong Redux project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-11 🏆 **Rugby High Score**
+
+### Added
+- Rugby high score: the best score from a Rugby game, saved on the device. Rugby (1P) counts the player's score, never the CPU's; Rugby (2P) counts the better of the two, with who set it. The landing screen shows it, and the victory screen says when a game sets a new one. Classic games don't touch it.
+- Landing screen line: "PONG is a trademark of Atari. Not affiliated."
+- LICENSE file (MIT, as the README already said)
+
+### Fixed
+- Six unit checks were failing silently: they used `console.assert`, which only logs, and had gone stale when starting a game gained a fade transition. They now use `node:assert`, so a failure fails `npm test`, and the Stage 4 and Stage 5 tests run in `npm test` too.
+- Short phones on their side (iPhone SE): Rugby (1P)'s description no longer spills out of its card, and the landing footer wraps cleanly.
+
+### Changed
+- README brought up to date: mobile rework, new screenshots, live link on waynetellis.com/pong/, links to files that left the repo removed.
+
 ## [1.2.0] - 2026-11-06 📱 **Mobile Rework**
 
 ### Summary

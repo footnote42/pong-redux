@@ -1,14 +1,16 @@
 {
   "name": "pong-redux",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "A modern rebuild of Pong with clean architecture, precise physics, and a path to online multiplayer. Learning exercise in game dev fundamentals.",
   "main": "src/main.js",
   "type": "module",
   "scripts": {
-    "test": "npm run test:collision && npm run test:stage3 && npm run test:stage6 && npm run test:stage8 && npm run test:pause && npm run test:touch && npm run test:rotate && npm run test:screens && npm run test:settings && npm run test:install && npm run test:disco",
+    "test": "npm run test:collision && npm run test:stage3 && npm run test:stage4 && npm run test:stage5 && npm run test:stage6 && npm run test:stage8 && npm run test:pause && npm run test:touch && npm run test:rotate && npm run test:screens && npm run test:settings && npm run test:install && npm run test:disco && npm run test:highscore",
     "test:pause": "node test/pause-gameover-test.mjs",
     "test:collision": "node test/run_collision_tests.mjs",
     "test:stage3": "node test/stage3-scoring-test.mjs",
+    "test:stage4": "node test/stage4-pause-input-test.mjs",
+    "test:stage5": "node test/stage5-landing-test.mjs && node test/stage5-settings-test.mjs",
     "test:stage6": "node test/stage6-cpu-test.mjs",
     "test:stage8": "node test/stage8-settings-test.mjs",
     "test:touch": "node test/touch-test.mjs",
@@ -17,6 +19,7 @@
     "test:settings": "node test/settings-model-test.mjs",
     "test:install": "node test/install-test.mjs",
     "test:disco": "node test/disco-test.mjs",
+    "test:highscore": "node test/highscore-test.mjs",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:debug": "playwright test --debug"

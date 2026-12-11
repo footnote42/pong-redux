@@ -127,6 +127,7 @@ No installation required - runs directly in your browser!
   - Hybrid win conditions (target score OR time limit)
   - Arcade-style skill-based gameplay
   - Available in both 1P and 2P modes
+  - Rugby high score, saved on the device and shown on the landing screen
 
 #### 🎨 **Customization System**
 - 🎨 **Paddle Styles**: Classic, Retro, Neon, Disco, Custom
@@ -501,7 +502,7 @@ High-level progress against the original 16-stage plan:
 - ✅ Touch controls, HTML menus, home-screen install (see Mobile Rework above)
 
 **Future Enhancements** (optional, post-v1.0.0):
-- Stats tracking & scoreboard (Stage 14)
+- Stats tracking & scoreboard (Stage 14; the Rugby high score is the first piece)
 - Online multiplayer (architecture already supports it)
 - Leaderboards & cloud sync
 - Additional customization options
