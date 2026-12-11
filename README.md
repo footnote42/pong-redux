@@ -18,13 +18,13 @@ This isn't just another Pong clone. It's a **learning exercise** in rebuilding a
 
 3. **Learning Through Constraints** - By choosing vanilla JavaScript with no frameworks, every decision is explicit and every pattern is learned, not abstracted away.
 
-4. **Quality Over Speed** - 4-6 hour estimated time budget (TRD.md), but willing to go deeper to get the physics right. Stage 2 alone included building a full collision test harness.
+4. **Quality Over Speed** - 4-6 hour estimated time budget, but willing to go deeper to get the physics right. Stage 2 alone included building a full collision test harness.
 
 ---
 
 ## 🎮 Try It Now
 
-**[▶️ Play Live Demo](https://footnote42.github.io/pong-redux/)** | **[📖 View Source](https://github.com/footnote42/pong-redux)**
+**[▶️ Play Live Demo](https://waynetellis.com/pong/)** | **[📖 View Source](https://github.com/footnote42/pong-redux)**
 
 No installation required - runs directly in your browser!
 
@@ -34,23 +34,26 @@ No installation required - runs directly in your browser!
 
 <div align="center">
 
-### Landing Screen & Mode Selection
+### Landing Screen & Game Modes
 ![Landing Screen](assets/screenshots/01-landing-screen.png)
 
 ### Gameplay in Action
 ![Gameplay](assets/screenshots/02-gameplay-action.png)
 
-### Settings & Customization
-![Settings Menu](assets/screenshots/03-settings-gameplay.png)
+### Settings
+![Gameplay settings](assets/screenshots/03-settings-gameplay.png)
 
-### Paddle Customization (4 Styles + Colors)
-![Paddle Customization](assets/screenshots/04-settings-paddle-custom.png)
+### Paddle and Ball Customisation (5 Paddle Styles, 4 Ball Styles)
+![Custom settings](assets/screenshots/04-settings-paddle-custom.png)
 
-### Ball Customization (Styles, Trails, Effects)
-![Ball Customization](assets/screenshots/05-settings-ball-custom.png)
+### Rugby Mode
+![Rugby mode](assets/screenshots/05-rugby-gameplay.png)
 
 ### Victory Screen
 ![Victory Screen](assets/screenshots/06-victory-screen.png)
+
+### On a Phone
+![Phone landing screen](assets/screenshots/07-phone-landing.png)
 
 </div>
 
@@ -126,7 +129,7 @@ No installation required - runs directly in your browser!
   - Available in both 1P and 2P modes
 
 #### 🎨 **Customization System**
-- 🎨 **Paddle Styles**: Classic, Retro, Neon, Custom
+- 🎨 **Paddle Styles**: Classic, Retro, Neon, Disco, Custom
   - 10 preset colors + custom color picker
   - Real-time style preview
 - ⚡ **Ball Styles**: Classic, Retro, Glow, Soccer
@@ -152,7 +155,13 @@ No installation required - runs directly in your browser!
 - 🎆 Particle effects system
 - 🎯 Responsive controls with zero input lag
 
-See [build-plan.md](build-plan.md) for the complete roadmap (13 of 16 stages complete, 81%).
+### ✅ Mobile Rework (November 2026)
+- Playable on a phone held sideways: Touch zones and Drag control for the paddles
+- Menus rebuilt in HTML over the canvas, with Touch and Desktop layouts ([ADR 0001](docs/adr/0001-html-menus-over-canvas-two-layouts.md))
+- Pause button, rotate prompt with auto-pause, sharp canvas on high-density screens
+- Home-screen install and fullscreen on game start
+- Served at [waynetellis.com/pong](https://waynetellis.com/pong/) and embedded as the site's Easter egg ([ADR 0002](docs/adr/0002-embed-contract-with-portfolio.md), [ADR 0003](docs/adr/0003-served-from-waynetellis-via-rewrite.md))
+- Disco paddle style; paddle colours for every style
 
 ---
 
@@ -408,17 +417,19 @@ pong-redux/
 │   ├── collision.unit.html      # Browser test suite
 │   └── collision-debug.html     # Interactive debug harness
 ├── .github/
-│   └── workflows/ci.yml         # GitHub Actions (runs tests on push)
+│   └── workflows/               # GitHub Actions: tests, and deploy to GitHub Pages
 ├── README.md               # You are here
-├── build-plan.md           # 16-stage roadmap (Stages 1-2 complete)
-├── TRD.md                  # Technical Requirements Document
+├── docs/adr/               # Architecture decision records
+├── CHANGELOG.md            # Release history
 └── CLAUDE.md               # Project instructions for Claude Code
 ```
 
 **Key files for understanding the codebase**:
 1. **[CLAUDE.md](CLAUDE.md)** - Architectural overview, implementation patterns, debugging tips
-2. **[TRD.md](TRD.md)** - Requirements (MoSCoW prioritization), acceptance criteria, learning checkpoints
-3. **[build-plan.md](build-plan.md)** - Granular execution plan with time estimates and AI tool strategy
+2. **[docs/adr/](docs/adr/)** - Why the menus are HTML, and how the game lives inside waynetellis.com
+3. **[CHANGELOG.md](CHANGELOG.md)** - What changed in each release
+
+The original requirements document (TRD) and 16-stage build plan are kept outside this repo.
 
 ---
 
@@ -448,7 +459,7 @@ pong-redux/
 
 2. **Test-first physics**: Most Pong clones tweak collision until it "feels right." This project has automated tests, visual debug harness, and comprehensive edge-case handling.
 
-3. **Documented learning journey**: [build-plan.md](build-plan.md), [TRD.md](TRD.md), and [CHANGELOG.md](CHANGELOG.md) capture the complete thought process, not just the final code.
+3. **Documented learning journey**: [CHANGELOG.md](CHANGELOG.md) and the [decision records](docs/adr/) capture the complete thought process, not just the final code.
 
 4. **No shortcuts on fundamentals**: Implemented proper fixed-timestep loop, positional correction, swept collision detection, and animation system—patterns you'd find in commercial game engines.
 
@@ -460,7 +471,7 @@ pong-redux/
 
 **🎉 v1.0.0 Released - Portfolio Ready!**
 
-See [build-plan.md](build-plan.md) for detailed breakdown. High-level progress:
+High-level progress against the original 16-stage plan:
 
 **Phase 1: Core Mechanics** (Stages 1-4) - **✅ COMPLETE**
 - ✅ Rendering & game loop (fixed-timestep, 60Hz)
@@ -486,12 +497,12 @@ See [build-plan.md](build-plan.md) for detailed breakdown. High-level progress:
 - ✅ Final testing & deployment (comprehensive testing, GitHub Pages)
 - ✅ Documentation & portfolio prep (screenshots, blurbs, v1.0.0 release)
 
-**📊 Completion:** 13 of 16 stages (81%) - **Portfolio Ready**
+**Phase 5: Mobile** (November 2026) - **✅ COMPLETE**
+- ✅ Touch controls, HTML menus, home-screen install (see Mobile Rework above)
 
 **Future Enhancements** (optional, post-v1.0.0):
 - Stats tracking & scoreboard (Stage 14)
 - Online multiplayer (architecture already supports it)
-- Mobile touch controls
 - Leaderboards & cloud sync
 - Additional customization options
 
@@ -513,7 +524,7 @@ Open an issue or PR if you spot bugs, physics edge cases, or have suggestions fo
 
 ## License
 
-MIT License - Feel free to learn from, fork, or build upon this code.
+MIT License ([LICENSE](LICENSE)) - Feel free to learn from, fork, or build upon this code.
 
 **Attribution appreciated but not required.** If you use the collision detection algorithm or test harness setup in your own projects, a link back would be cool!
 
@@ -521,7 +532,7 @@ MIT License - Feel free to learn from, fork, or build upon this code.
 
 ## Acknowledgments
 
-- **Original Pong** (Atari, 1972) - Still the best example of "simple to learn, hard to master"
+- **Original Pong** (Atari, 1972) - Still the best example of "simple to learn, hard to master". PONG is a trademark of Atari Interactive, Inc. This project is not affiliated with or endorsed by Atari.
 - **Game Programming Patterns** (Robert Nystrom) - Fixed timestep pattern reference
 - **MDN Web Docs** - Canvas API and Web Audio documentation
 - **Claude & GitHub Copilot** - AI pair programming tools used throughout development
@@ -529,6 +540,5 @@ MIT License - Feel free to learn from, fork, or build upon this code.
 
 ---
 
-**Current Status**: Rugby Mode Refinements Complete ✅
-**Progress**: 13 of 16 stages complete (81%) - Portfolio Ready!
-**Last Updated**: 2026-02-13
+**Current Status**: Mobile rework complete ✅
+**Last Updated**: 2026-12-11
