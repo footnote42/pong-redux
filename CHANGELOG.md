@@ -5,6 +5,45 @@ All notable changes to the Pong Redux project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-11 🏆 **Rugby High Score**
+
+### Added
+- Rugby high score: the best score from a Rugby game, saved on the device. Rugby (1P) counts the player's score, never the CPU's; Rugby (2P) counts the better of the two, with who set it. The landing screen shows it, and the victory screen says when a game sets a new one. Classic games don't touch it.
+- Landing screen line: "PONG is a trademark of Atari. Not affiliated."
+- LICENSE file (MIT, as the README already said)
+
+### Fixed
+- Six unit checks were failing silently: they used `console.assert`, which only logs, and had gone stale when starting a game gained a fade transition. They now use `node:assert`, so a failure fails `npm test`, and the Stage 4 and Stage 5 tests run in `npm test` too.
+- Short phones on their side (iPhone SE): Rugby (1P)'s description no longer spills out of its card, and the landing footer wraps cleanly.
+
+### Changed
+- README brought up to date: mobile rework, new screenshots, live link on waynetellis.com/pong/, links to files that left the repo removed.
+
+## [1.2.0] - 2026-11-06 📱 **Mobile Rework**
+
+### Summary
+Pong became playable on a phone and moved onto waynetellis.com. The menus left the canvas for HTML laid over it, with one set of screens in two layouts (Touch and Desktop).
+
+### Added
+- Touch zones and Drag control for the paddles (#13)
+- Pause button, and pause and victory overlays in HTML (#15)
+- Settings panel in HTML (#16)
+- Landing screen in HTML with Touch and Desktop layouts, and a short description of each Game mode (#11)
+- Rotate prompt that pauses a game when the phone is held upright (#14)
+- Home-screen install and fullscreen on game start (#17)
+- Sharp canvas on high-density screens (#12)
+- Disco paddle style; paddle colours for every style (#21)
+- Mobile Playwright projects for Android and iPhone in landscape (#9)
+- Decision records: HTML menus over the canvas (ADR 0001), the embed contract with waynetellis.com (ADR 0002), serving at waynetellis.com/pong (ADR 0003)
+
+### Fixed
+- Canvas scales to fit phone viewports (#6)
+- Pause and game over show their overlays; the paddle-size setting no longer crashes (#10)
+- Play-test fixes: pause button on phones, menu sizes, laptop mouse alignment (#20)
+
+### Removed
+- The old canvas-drawn menus
+
 ## [1.1.1] - 2026-02-13 🔧 **Rugby Mode Refinements**
 
 ### Summary

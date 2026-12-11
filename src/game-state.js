@@ -82,7 +82,8 @@ export function createInitialState(width = CANVAS.DEFAULT_WIDTH, height = CANVAS
     gameMode: null, // 'single' or 'versus'
     // Stage 5 extras: settings and high score
     settings: persistedSettings || defaultSettings,
-    highScore: persistedHigh || { score: 0, holder: null },
+    highScore: persistedHigh || { score: 0, holder: null }, // best Rugby score (endGame)
+    newHighScore: false, // the game just ended set a new high score
     showSettings: false,
     settingsTab: 'gameplay', // 'gameplay', 'custom', 'rugby', 'audio', 'about'
 
@@ -368,6 +369,7 @@ function persistSettings(state) {
   }
 }
 
+/** Keep score as the high score if it beats it. Returns true when it does. */
 export function recordHighScore(state, score, holder = 'Player') {
   if (score > state.highScore.score) {
     state.highScore = { score, holder };
@@ -378,7 +380,9 @@ export function recordHighScore(state, score, holder = 'Player') {
         console.warn('Failed to save high score to localStorage:', e);
       }
     }
+    return true;
   }
+  return false;
 }
 
 
@@ -466,10 +470,24 @@ export function togglePause(state) {
   else if (state.gameState === 'PAUSED') resumeGame(state);
 }
 
-/** Finish the game: gameState becomes 'GAME_OVER' and the winner ('left' | 'right') is recorded. */
+/**
+ * Finish the game: gameState becomes 'GAME_OVER' and the winner ('left' | 'right') is recorded.
+ * A Rugby game also offers its score to the high score (Rugby only; the CPU's score never counts).
+ */
 export function endGame(state, winner) {
   state.gameState = 'GAME_OVER';
   state.winner = winner;
+  state.newHighScore = false;
+  if (state.gameMode === 'rugby-single') {
+    state.newHighScore = recordHighScore(state, state.score.left, 'Player 1');
+  } else if (state.gameMode === 'rugby-versus') {
+    const leftBetter = state.score.left >= state.score.right;
+    state.newHighScore = recordHighScore(
+      state,
+      leftBetter ? state.score.left : state.score.right,
+      leftBetter ? 'Player 1' : 'Player 2',
+    );
+  }
 }
 
 export function showLanding(state) {

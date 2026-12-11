@@ -103,6 +103,10 @@ No build system. Open `index.html` in a browser or serve locally:
 - Ball exits right → left player scores
 - Ball resets to center with random serve direction
 
+**Rugby high score** (`endGame` in `src/game-state.js`)
+- Only Rugby games set it (Wayne, 11 Dec 2026): Rugby (1P) offers the player's score, never the CPU's; Rugby (2P) the better of the two
+- Saved in localStorage `pong:highScore`; `state.newHighScore` tells the victory screen to say so
+
 ---
 
 ## Common Pitfalls
